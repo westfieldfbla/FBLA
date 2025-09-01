@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script type="text/javascript">
+    ;(function(){var e=window,r=document,t="script",n="config",o="queue",i="load",a="on",c="runtime",f="data",s="endUser",u="addEventListener",l="pageView",d="setPageViewName",p="setCustomAttribute",m="setErrorHandler",v="finished",g="addRelease",h="addPageAction",y="addToTrace",b="noticeError",w="setCurrentRouteName",N="init",x={distributed_tracing:{enabled:!0}},O=e.NewRelicWeb||(e.NewRelicWeb={}),k=O.i||(O.i={});O.a=[];O.b=0;O.c=function(t,n){e.NewRelicWeb&&e.NewRelicWeb.a&&(e.NewRelicWeb.a[t]=n)};O.d=function(t){e.NewRelicWeb&&e.NewRelicWeb.a&&e.NewRelicWeb.a.push(t)};var P=function(t){return function(){e.NewRelicWeb&&e.NewRelicWeb.a&&e.NewRelicWeb.a.push([t].concat(Array.prototype.slice.call(arguments)))}};O[l]=P(l);O[d]=P(d);O[p]=P(p);O[m]=P(m);O[v]=P(v);O[g]=P(g);O[h]=P(h);O[y]=P(y);O[b]=P(b);O[w]=P(w);if(!O.i){O.i={};var _=r.createElement(t);_.src="https://js-agent.newrelic.com/nr-spa-1216.min.js";_.async=!0;var C=r.getElementsByTagName(t)[0];C.parentNode.insertBefore(_,C);O.i=N;O.i(x)}})(window);
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Westfield FBLA - Events</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="events.css">
+  <link rel="icon" type="image/png" href="FBLALOGO.png">
+  <script src="navbar-toggle.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo-link">
+        <img src="FBLALOGO.png" alt="FBLA Logo" class="logo" />
+      </a>
+      <button class="hamburger" aria-label="Toggle navigation">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="events.html" class="active">Events</a></li>
+        <li><a href="timeline.html">Event Timeline</a></li>
+        <li><a href="officers.html">Officers</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Experience FBLA</h1>
+      <p>FBLA helps high school students prepare for college and careers in business through academic competitions, leadership development, and educational programs.</p>
+    </div>
+  </section>
+
+  <section class="section alt-bg">
+    <h2>FBLA High School Competitive Events</h2>
+    <p>The National Awards Program, also known as competitive events, recognizes and rewards excellence in a broad range of business and career-related areas. Competitive events provide members an opportunity to experience career, academic, and leadership development.</p>
+
+    <div class="events-layout">
+      <aside class="sidebar">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search events..." />
+          <button id="searchButton" aria-label="Search events">&#128269;</button>
+        </div>
+
+        <div class="filter-group">
+          <h3>Event Category</h3>
+          <div id="categoryFilters" class="filter-options">
+            <!-- Category checkboxes inserted here -->
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h3>Event Type</h3>
+          <div id="typeFilters" class="filter-options">
+            <!-- Type checkboxes inserted here -->
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h3>Career Cluster</h3>
+          <div id="careerClusterFilters" class="filter-options">
+            <!-- Career cluster checkboxes inserted here -->
+          </div>
+        </div>
+      </aside>
+
+      <main class="events-main">
+        <div class="events-header">
+          <div id="resultsCount">76 results</div>
+          <div class="sort-by">
+            Sort by:
+            <select id="sortSelect">
+              <option value="name-asc">Name (A-Z)</option>
+              <option value="name-desc">Name (Z-A)</option>
+            </select>
+          </div>
+        </div>
+        <div class="events-container" id="eventsContainer">
+          <!-- Event cards will be dynamically inserted here -->
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Westfield FBLA</h3>
+        <p>Preparing future business leaders through education, competition, and community service.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="timeline.html">Event Timeline</a></li>
+          <li><a href="officers.html">Officers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Connect With Us</h3>
+        <div class="social-links">
+          <a href="contact.html" aria-label="Instagram">📷</a>
+          <a href="contact.html" aria-label="Twitter">🐦</a>
+          <a href="contact.html" aria-label="Facebook">📘</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Westfield FBLA. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Event Detail Modal -->
+  <div id="eventModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div id="modalEventContent">
+        <!-- Event details will be populated here -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const eventsData = [
+      { name: "Accounting", category: "Objective Tests", type: "Individual", description: "High School level event testing accounting knowledge and skills." },
+      { name: "Advanced Accounting", category: "Objective Tests", type: "Individual", description: "Advanced accounting concepts and applications." },
+      { name: "Advertising", category: "Objective Tests", type: "Individual", description: "Focuses on advertising principles and strategies." },
+      { name: "Agribusiness", category: "Objective Tests", type: "Individual", description: "Business principles related to agriculture." },
+      { name: "Banking & Financial Systems", category: "Role Play Events", type: "Individual or Team", description: "Simulating banking and financial scenarios." },
+      { name: "Broadcast Journalism", category: "Presentation Events", type: "Individual or Team", description: "News reporting and broadcasting skills." },
+      { name: "Business Communication", category: "Objective Tests", type: "Individual", description: "Communication skills in business contexts." },
+      { name: "Business Ethics", category: "Presentation Events", type: "Individual or Team", description: "Ethical business practices." },
+      { name: "Business Law", category: "Objective Tests", type: "Individual", description: "Legal aspects of business." },
+      { name: "Business Management", category: "Role Play Events", type: "Individual or Team", description: "Management principles and scenarios." },
+      { name: "Business Plan", category: "Presentation Events", type: "Individual or Team", description: "Developing and presenting business plans." },
+      { name: "Career Portfolio", category: "Presentation Events", type: "Individual", description: "Showcasing career achievements and goals." },
+      { name: "Coding & Programming", category: "Presentation Events", type: "Individual or Team", description: "Programming and coding skills." },
+      { name: "Community Service Project", category: "Chapter Events", type: "Individual or Team", description: "Community service initiatives." },
+      { name: "Computer Applications", category: "Production Events", type: "Individual", description: "Proficiency in computer applications." },
+      { name: "Computer Game & Simulation Programming", category: "Presentation Events", type: "Individual or Team", description: "Game and simulation development." },
+      { name: "Computer Problem Solving", category: "Objective Tests", type: "Individual", description: "Problem-solving using computer skills." },
+      { name: "Customer Service", category: "Role Play Events", type: "Individual", description: "Customer service scenarios." },
+      { name: "Cybersecurity", category: "Objective Tests", type: "Individual", description: "Security principles and practices." },
+      { name: "Data Analysis", category: "Presentation Events", type: "Individual or Team", description: "Analyzing and interpreting data." },
+      { name: "Data Science & AI", category: "Objective Tests", type: "Individual", description: "Data science and artificial intelligence." },
+      { name: "Digital Animation", category: "Presentation Events", type: "Individual or Team", description: "Creating digital animations." },
+      { name: "Digital Video Production", category: "Presentation Events", type: "Individual or Team", description: "Producing digital videos." },
+      { name: "Economics", category: "Objective Tests", type: "Individual", description: "Economic principles and theories." },
+      { name: "Entrepreneurship", category: "Role Play Events", type: "Individual or Team", description: "Entrepreneurial skills and scenarios." },
+      { name: "Event Planning", category: "Presentation Events", type: "Individual or Team", description: "Planning and managing events." },
+      { name: "Financial Planning", category: "Presentation Events", type: "Individual or Team", description: "Personal and business financial planning." },
+      { name: "Financial Statement Analysis", category: "Presentation Events", type: "Individual or Team", description: "Analyzing financial statements." },
+      { name: "Future Business Educator", category: "Presentation Events", type: "Individual", description: "Educating others about business." },
+      { name: "Future Business Leader", category: "Presentation Events", type: "Individual", description: "Leadership development." },
+      { name: "Graphic Design", category: "Presentation Events", type: "Individual or Team", description: "Designing graphics and visuals." },
+      { name: "Healthcare Administration", category: "Objective Tests", type: "Individual", description: "Managing healthcare organizations." },
+      { name: "Hospitality & Event Management", category: "Role Play Events", type: "Individual or Team", description: "Managing hospitality and events." },
+      { name: "Human Resource Management", category: "Objective Tests", type: "Individual", description: "Managing human resources." },
+      { name: "Impromptu Speaking", category: "Presentation Events", type: "Individual", description: "Speaking skills on the spot." },
+      { name: "Insurance & Risk Management", category: "Objective Tests", type: "Individual", description: "Insurance principles and risk management." },
+      { name: "International Business", category: "Role Play Events", type: "Individual or Team", description: "Business in international contexts." },
+      { name: "Introduction to Business Communication", category: "Objective Tests", type: "Individual", description: "Basic business communication." },
+      { name: "Introduction to Business Concepts", category: "Objective Tests", type: "Individual", description: "Fundamental business concepts." },
+      { name: "Introduction to Business Presentation", category: "Presentation Events", type: "Individual or Team", description: "Basic business presentation skills." },
+      { name: "Introduction to Business Procedures", category: "Objective Tests", type: "Individual", description: "Business procedures basics." },
+      { name: "Introduction to FBLA", category: "Objective Tests", type: "Individual", description: "Overview of FBLA organization." },
+      { name: "Introduction to Information Technology", category: "Objective Tests", type: "Individual", description: "Basic IT knowledge." },
+      { name: "Introduction to Marketing Concepts", category: "Objective Tests", type: "Individual", description: "Marketing fundamentals." },
+      { name: "Introduction to Parliamentary Procedure", category: "Objective Tests", type: "Individual", description: "Parliamentary procedure basics." },
+      { name: "Introduction to Programming", category: "Presentation Events", type: "Individual or Team", description: "Basic programming skills." },
+      { name: "Introduction to Public Speaking", category: "Presentation Events", type: "Individual", description: "Public speaking basics." },
+      { name: "Introduction to Retail & Merchandising", category: "Objective Tests", type: "Individual", description: "Retail and merchandising basics." },
+      { name: "Introduction to Social Media Strategy", category: "Presentation Events", type: "Individual or Team", description: "Social media marketing basics." },
+      { name: "Introduction to Supply Chain Management", category: "Objective Tests", type: "Individual", description: "Supply chain fundamentals." },
+      { name: "Job Interview", category: "Presentation Events", type: "Individual", description: "Interview skills and preparation." },
+      { name: "Journalism", category: "Objective Tests", type: "Individual", description: "Journalism principles." },
+      { name: "Local Chapter Annual Business Report", category: "Chapter Events", type: "Individual or Team", description: "Annual business reporting." },
+      { name: "Management Information Systems", category: "Role Play Events", type: "Individual or Team", description: "Information systems management." },
+      { name: "Marketing", category: "Role Play Events", type: "Individual or Team", description: "Marketing strategies and scenarios." },
+      { name: "Mobile Application Development", category: "Presentation Events", type: "Individual or Team", description: "Developing mobile apps." },
+      { name: "Network Design", category: "Role Play Events", type: "Individual or Team", description: "Designing computer networks." },
+      { name: "Networking Infrastructures", category: "Objective Tests", type: "Individual", description: "Network infrastructure knowledge." },
+      { name: "Organizational Leadership", category: "Objective Tests", type: "Individual", description: "Leadership principles." },
+      { name: "Parliamentary Procedure", category: "Role Play Events", type: "Team", description: "Parliamentary procedure in teams." },
+      { name: "Personal Finance", category: "Objective Tests", type: "Individual", description: "Personal finance management." },
+      { name: "Project Management", category: "Objective Tests", type: "Individual", description: "Managing projects effectively." },
+      { name: "Public Administration & Management", category: "Objective Tests", type: "Individual", description: "Public administration principles." },
+      { name: "Public Service Announcement", category: "Presentation Events", type: "Individual or Team", description: "Creating public service announcements." },
+      { name: "Public Speaking", category: "Presentation Events", type: "Individual", description: "Public speaking skills." },
+      { name: "Real Estate", category: "Objective Tests", type: "Individual", description: "Real estate principles." },
+      { name: "Retail Management", category: "Objective Tests", type: "Individual", description: "Managing retail operations." },
+      { name: "Sales Presentation", category: "Presentation Events", type: "Individual or Team", description: "Sales and marketing presentations." },
+      { name: "Securities & Investments", category: "Objective Tests", type: "Individual", description: "Investment principles and securities." },
+      { name: "Social Media Strategies", category: "Presentation Events", type: "Individual or Team", description: "Social media marketing strategies." },
+      { name: "Sports & Entertainment Management", category: "Role Play Events", type: "Individual or Team", description: "Managing sports and entertainment events." },
+      { name: "Supply Chain Management", category: "Presentation Events", type: "Individual or Team", description: "Managing supply chains." },
+      { name: "Technology Support & Services", category: "Role Play Events", type: "Individual", description: "Providing tech support and services." },
+      { name: "Visual Design", category: "Presentation Events", type: "Individual or Team", description: "Designing visual content." },
+      { name: "Website Coding & Development", category: "Presentation Events", type: "Individual or Team", description: "Developing websites and coding." },
+      { name: "Website Design", category: "Presentation Events", type: "Individual or Team", description: "Designing websites." }
+    ];
+
+    // Elements
+    const searchInput = document.getElementById('searchInput');
+    const searchButton = document.getElementById('searchButton');
+    const categoryFiltersContainer = document.getElementById('categoryFilters');
+    const typeFiltersContainer = document.getElementById('typeFilters');
+    const careerClusterFiltersContainer = document.getElementById('careerClusterFilters');
+    const eventsContainer = document.getElementById('eventsContainer');
+    const resultsCount = document.getElementById('resultsCount');
+    const sortSelect = document.getElementById('sortSelect');
+    const modal = document.getElementById('eventModal');
+    const modalContent = document.getElementById('modalEventContent');
+    const closeModal = document.querySelector('.close');
+
+
+    // Event name to URL mapping
+    const eventUrls = {
+      "Accounting": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Accounting.pdf",
+      "Advanced Accounting": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Advanced-Accounting.pdf",
+      "Advertising": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Advertising.pdf",
+      "Agribusiness": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Agribusiness.pdf",
+      "Banking & Financial Systems": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Role%20Play%20Events/Banking-and-Financial-Systems.pdf",
+      "Broadcast Journalism": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Broadcast-Journalism.pdf",
+      "Business Communication": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Business-Communication.pdf",
+      "Business Ethics": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Business-Ethics.pdf",
+      "Business Law": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Business-Law.pdf",
+      "Business Management": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Role%20Play%20Events/Business-Management.pdf",
+      "Business Plan": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Business-Plan.pdf",
+      "Career Portfolio": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Career-Portfolio.pdf",
+      "Coding & Programming": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Coding-and-Programming.pdf",
+      "Community Service Project": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Chapter%20Events/Community-Service-Project.pdf",
+      "Computer Applications": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Production%20Events/Computer-Applications.pdf",
+      "Computer Game & Simulation Programming": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Computer-Game-Simulation-Programming.pdf",
+      "Computer Problem Solving": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Computer-Problem-Solving.pdf",
+      "Customer Service": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Role%20Play%20Events/Customer-Service.pdf",
+      "Cybersecurity": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Cybersecurity.pdf",
+      "Data Analysis": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Data-Analysis.pdf",
+      "Data Science & AI": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Data-Science-and-AI.pdf",
+      "Digital Animation": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Digital-Animation.pdf",
+      "Digital Video Production": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Digital-Video-Production.pdf",
+      "Economics": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Economics.pdf",
+      "Entrepreneurship": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Role%20Play%20Events/Entrepreneurship.pdf",
+      "Event Planning": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Event-Planning.pdf",
+      "Financial Planning": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Financial-Planning.pdf",
+      "Financial Statement Analysis": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Financial-Statement-Analysis.pdf",
+      "Future Business Educator": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Future-Business-Educator.pdf",
+      "Future Business Leader": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Future-Business-Leader.pdf",
+      "Graphic Design": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Graphic-Design.pdf",
+      "Healthcare Administration": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Healthcare-Administration.pdf",
+      "Hospitality & Event Management": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Role%20Play%20Events/Hospitality-and-Event-Management.pdf",
+      "Human Resource Management": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Human-Resource-Management.pdf",
+      "Impromptu Speaking": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Impromptu-Speaking.pdf",
+      "Insurance & Risk Management": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Insurance-and-Risk-Management.pdf",
+      "International Business": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Role%20Play%20Events/International-Business.pdf",
+      "Introduction to Business Communication": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Introduction-to-Business-Communication.pdf",
+      "Introduction to Business Concepts": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Introduction-to-Business-Concepts.pdf",
+      "Introduction to Business Presentation": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Introduction-to-Business-Presentation.pdf",
+      "Introduction to Business Procedures": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Introduction-to-Business-Procedures.pdf",
+      "Introduction to FBLA": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Introduction-to-FBLA.pdf",
+      "Introduction to Information Technology": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Introduction-to-Information-Technology.pdf",
+      "Introduction to Marketing Concepts": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Introduction-to-Marketing-Concepts.pdf",
+      "Introduction to Parliamentary Procedure": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Introduction-to-Parliamentary-Procedure.pdf",
+      "Introduction to Programming": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Introduction-to-Programming.pdf",
+      "Introduction to Public Speaking": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Introduction-to-Public-Speaking.pdf",
+      "Introduction to Retail & Merchandising": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Introduction-to-Retail-and-Merchandising.pdf",
+      "Introduction to Social Media Strategy": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Introduction-to-Social-Media-Strategy.pdf",
+      "Introduction to Supply Chain Management": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Introduction-to-Supply-Chain-Management.pdf",
+      "Job Interview": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Job-Interview.pdf",
+      "Journalism": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Journalism.pdf",
+      "Local Chapter Annual Business Report": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Chapter%20Events/Local-Chapter-Annual-Business-Report.pdf",
+      "Management Information Systems": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Role%20Play%20Events/Management-Information-Systems.pdf",
+      "Marketing": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Role%20Play%20Events/Marketing.pdf",
+      "Mobile Application Development": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Mobile-Application-Development.pdf",
+      "Network Design": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Role%20Play%20Events/Network-Design.pdf",
+      "Networking Infrastructures": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Networking-Infrastructures.pdf",
+      "Organizational Leadership": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Organizational-Leadership.pdf",
+      "Parliamentary Procedure": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Role%20Play%20Events/Parliamentary-Procedure.pdf",
+      "Personal Finance": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Personal-Finance.pdf",
+      "Project Management": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Project-Management.pdf",
+      "Public Administration & Management": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Public-Administration-and-Management.pdf",
+      "Public Service Announcement": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Public-Service-Announcement.pdf",
+      "Public Speaking": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Public-Speaking.pdf",
+      "Real Estate": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Real-Estate.pdf",
+      "Retail Management": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Retail-Management.pdf",
+      "Sales Presentation": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Sales-Presentation.pdf",
+      "Securities & Investments": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Objective%20Tests/Securities-and-Investments.pdf",
+      "Social Media Strategies": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Social-Media-Strategies.pdf",
+      "Sports & Entertainment Management": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Role%20Play%20Events/Sports-and-Entertainment-Management.pdf",
+      "Supply Chain Management": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Supply-Chain-Management.pdf",
+      "Technology Support & Services": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Role%20Play%20Events/Technology-Support-and-Services.pdf",
+      "Visual Design": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Visual-Design.pdf",
+      "Website Coding & Development": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Website-Coding-and-Development.pdf",
+      "Website Design": "https://connect.fbla.org/headquarters/files/High%20School%20Competitive%20Events%20Resources/Individual%20Guidelines/Presentation%20Events/Website-Design.pdf"
+    };
+
+    // Enhanced event data with detailed information
+    const enhancedEventsData = eventsData.map(event => {
+      // Add detailed information based on event type
+      const enhancedEvent = {
+        ...event,
+        detailedDescription: event.description,
+        skillsRequired: [],
+        competitionFormat: "",
+        teamSize: event.type.includes("Team") ? "2-3 members" : "Individual",
+        preparationTime: "Varies by event",
+        resources: "FBLA guidelines and study materials"
+      };
+
+      // Add specific details based on event categories
+      switch(event.category) {
+        case "Objective Tests":
+          enhancedEvent.competitionFormat = "Multiple-choice written exam covering specific business knowledge areas";
+          enhancedEvent.skillsRequired = ["Test-taking skills", "Content knowledge", "Time management"];
+          enhancedEvent.preparationTime = "2-4 weeks of focused study";
+          break;
+        case "Presentation Events":
+          enhancedEvent.competitionFormat = "Live presentation to judges, often with visual aids";
+          enhancedEvent.skillsRequired = ["Public speaking", "Visual design", "Content organization"];
+          enhancedEvent.preparationTime = "3-6 weeks including research and practice";
+          break;
+        case "Role Play Events":
+          enhancedEvent.competitionFormat = "Simulated business scenarios with impromptu responses";
+          enhancedEvent.skillsRequired = ["Quick thinking", "Professional communication", "Problem-solving"];
+          enhancedEvent.preparationTime = "2-4 weeks of scenario practice";
+          break;
+        case "Production Events":
+          enhancedEvent.competitionFormat = "Create deliverables (documents, spreadsheets, presentations)";
+          enhancedEvent.skillsRequired = ["Software proficiency", "Technical skills", "Attention to detail"];
+          enhancedEvent.preparationTime = "4-8 weeks of skill development";
+          break;
+        case "Chapter Events":
+          enhancedEvent.competitionFormat = "Documentation of chapter activities and achievements";
+          enhancedEvent.skillsRequired = ["Documentation", "Organization", "Leadership"];
+          enhancedEvent.preparationTime = "Ongoing throughout the year";
+          break;
+      }
+
+      // Add specific skills based on event name
+      if (event.name.includes("Programming") || event.name.includes("Coding")) {
+        enhancedEvent.skillsRequired.push("Programming languages", "Algorithm design");
+      }
+      if (event.name.includes("Business") || event.name.includes("Management")) {
+        enhancedEvent.skillsRequired.push("Business concepts", "Strategic thinking");
+      }
+      if (event.name.includes("Communication") || event.name.includes("Speaking")) {
+        enhancedEvent.skillsRequired.push("Verbal communication", "Persuasion");
+      }
+
+      return enhancedEvent;
+    });
+
+    // Replace original eventsData with enhanced data
+    eventsData.length = 0;
+    eventsData.push(...enhancedEventsData);
+
+    // Assign correct career clusters to each event based on official FBLA categorization
+    eventsData.forEach(event => {
+      // Default to Education if not specifically mapped
+      event.careerCluster = "Education";
+      
+      // Marketing & Sales events
+      if ([
+        "Advertising", "Business Communication", "Customer Service", "Impromptu Speaking",
+        "Introduction to Business Communication", "Introduction to Business Presentation",
+        "Introduction to Marketing Concepts", "Introduction to Public Speaking",
+        "Introduction to Retail & Merchandising", "Introduction to Social Media Strategy",
+        "Marketing", "Public Speaking", "Retail Management", "Sales Presentation",
+        "Social Media Strategies", "Visual Design"
+      ].includes(event.name)) {
+        event.careerCluster = "Marketing & Sales";
+      }
+      
+      // Digital Technology events
+      else if ([
+        "Coding & Programming", "Computer Game & Simulation Programming", "Computer Problem Solving",
+        "Cybersecurity", "Data Analysis", "Data Science & AI", "Introduction to Information Technology",
+        "Introduction to Programming", "Management Information Systems", "Mobile Application Development",
+        "Network Design", "Networking Infrastructures", "Technology Support & Services",
+        "Website Coding & Development", "Website Design"
+      ].includes(event.name)) {
+        event.careerCluster = "Digital Technology";
+      }
+      
+      // Management & Entrepreneurship events
+      else if ([
+        "Business Ethics", "Business Management", "Business Plan", "Computer Applications",
+        "Entrepreneurship", "Human Resource Management", "International Business",
+        "Introduction to Business Concepts", "Introduction to Business Procedures",
+        "Local Chapter Annual Business Report", "Organizational Leadership", "Project Management"
+      ].includes(event.name)) {
+        event.careerCluster = "Management & Entrepreneurship";
+      }
+      
+      // Financial Services events
+      else if ([
+        "Accounting", "Advanced Accounting", "Banking & Financial Systems", "Economics",
+        "Financial Planning", "Financial Statement Analysis", "Insurance & Risk Management",
+        "Personal Finance", "Real Estate", "Securities & Investments"
+      ].includes(event.name)) {
+        event.careerCluster = "Financial Services";
+      }
+      
+      // Arts, Entertainment, & Design events
+      else if ([
+        "Broadcast Journalism", "Digital Animation", "Digital Video Production",
+        "Graphic Design", "Journalism", "Public Service Announcement"
+      ].includes(event.name)) {
+        event.careerCluster = "Arts, Entertainment, & Design";
+      }
+      
+      // Public Service & Safety events
+      else if ([
+        "Business Law", "Introduction to Parliamentary Procedure", "Parliamentary Procedure",
+        "Public Administration & Management"
+      ].includes(event.name)) {
+        event.careerCluster = "Public Service & Safety";
+      }
+      
+      // Career Ready Practice events
+      else if ([
+        "Career Portfolio", "Future Business Leader", "Job Interview"
+      ].includes(event.name)) {
+        event.careerCluster = "Career Ready Practice";
+      }
+      
+      // Hospitality, Events, & Tourism events
+      else if ([
+        "Event Planning", "Hospitality & Event Management", "Sports & Entertainment Management"
+      ].includes(event.name)) {
+        event.careerCluster = "Hospitality, Events, & Tourism";
+      }
+      
+      // Healthcare & Human Services events
+      else if ([
+        "Community Service Project", "Healthcare Administration"
+      ].includes(event.name)) {
+        event.careerCluster = "Healthcare & Human Services";
+      }
+      
+      // Supply Chain & Transportation events
+      else if ([
+        "Introduction to Supply Chain Management", "Supply Chain Management"
+      ].includes(event.name)) {
+        event.careerCluster = "Supply Chain & Transportation";
+      }
+      
+      // Agriculture events
+      else if ([
+        "Agribusiness"
+      ].includes(event.name)) {
+        event.careerCluster = "Agriculture";
+      }
+      
+      // Education events (already set as default)
+      else if ([
+        "Future Business Educator"
+      ].includes(event.name)) {
+        event.careerCluster = "Education";
+      }
+    });
+
+    // Modal functionality
+    function openModal(event) {
+      console.log("Opening modal for event:", event.name);
+      
+      // Check if this event has a URL mapping
+      const eventUrl = eventUrls[event.name];
+      const buttonHtml = eventUrl ? `
+        <div class="event-guidelines-button">
+          <a href="${eventUrl}" target="_blank" rel="noopener noreferrer" class="guidelines-btn">
+            Event Details and Guidelines
+          </a>
+        </div>
+      ` : '';
+      
+      modalContent.innerHTML = `
+        <div class="event-details">
+          <h2>${event.name}</h2>
+          <div class="event-meta">
+            <p><strong>Category:</strong> ${event.category}</p>
+            <p><strong>Type:</strong> ${event.type}</p>
+            <p><strong>Career Cluster:</strong> ${event.careerCluster}</p>
+            <p><strong>Team Size:</strong> ${event.teamSize}</p>
+            <p><strong>Preparation Time:</strong> ${event.preparationTime}</p>
+          </div>
+          <div class="event-description">
+            <h4>Description</h4>
+            <p>${event.detailedDescription}</p>
+          </div>
+          <div class="event-skills">
+            <h4>Skills Required</h4>
+            <ul>
+              ${event.skillsRequired.map(skill => `<li>${skill}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="event-format">
+            <h4>Competition Format</h4>
+            <p>${event.competitionFormat}</p>
+          </div>
+          <div class="event-resources">
+            <p><strong>Resources:</strong> ${event.resources}</p>
+          </div>
+          ${buttonHtml}
+        </div>
+      `;
+      modal.style.display = "block";
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModalHandler() {
+      modal.style.display = "none";
+      document.body.style.overflow = "auto";
+    }
+
+    // Close modal when clicking on X or outside
+    closeModal.addEventListener('click', closeModalHandler);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeModalHandler();
+      }
+    });
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === "Escape" && modal.style.display === "block") {
+        closeModalHandler();
+      }
+    });
+
+    // Utility to create checkbox filters with counts
+    function createCheckboxFilters(container, items, property) {
+      container.innerHTML = '';
+      items.forEach(item => {
+        const count = eventsData.filter(event => event[property] === item).length;
+        const label = document.createElement('label');
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.value = item;
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode(item));
+        const countSpan = document.createElement('span');
+        countSpan.className = 'count';
+        countSpan.textContent = `(${count})`;
+        label.appendChild(countSpan);
+        container.appendChild(label);
+      });
+    }
+
+    // Official FBLA Career Clusters
+    const careerClusters = [
+      "Marketing & Sales",
+      "Digital Technology",
+      "Management & Entrepreneurship",
+      "Financial Services",
+      "Arts, Entertainment, & Design",
+      "Public Service & Safety",
+      "Career Ready Practice",
+      "Hospitality, Events, & Tourism",
+      "Healthcare & Human Services",
+      "Supply Chain & Transportation",
+      "Agriculture",
+      "Education"
+    ];
+
+    // Initialize filters
+    const categories = [...new Set(eventsData.map(event => event.category))].sort();
+    const types = [...new Set(eventsData.map(event => event.type))].sort();
+    createCheckboxFilters(categoryFiltersContainer, categories, 'category');
+    createCheckboxFilters(typeFiltersContainer, types, 'type');
+    createCheckboxFilters(careerClusterFiltersContainer, careerClusters, 'careerCluster');
+
+    // Get selected filter values from checkboxes
+    function getSelectedFilters(container) {
+      return Array.from(container.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
+    }
+
+    // Render events based on filters and search
+    function renderEvents() {
+      const searchTerm = searchInput.value.toLowerCase();
+      const selectedCategories = getSelectedFilters(categoryFiltersContainer);
+      const selectedTypes = getSelectedFilters(typeFiltersContainer);
+      const selectedClusters = getSelectedFilters(careerClusterFiltersContainer);
+      const sortValue = sortSelect.value;
+
+      let filteredEvents = eventsData.filter(event => {
+        const matchesSearch = event.name.toLowerCase().includes(searchTerm);
+        const matchesCategory = selectedCategories.length ? selectedCategories.includes(event.category) : true;
+        const matchesType = selectedTypes.length ? selectedTypes.includes(event.type) : true;
+        const matchesCluster = selectedClusters.length ? selectedClusters.includes(event.careerCluster) : true;
+        return matchesSearch && matchesCategory && matchesType && matchesCluster;
+      });
+
+      // Sort events
+      if (sortValue === 'name-asc') {
+        filteredEvents.sort((a, b) => a.name.localeCompare(b.name));
+      } else if (sortValue === 'name-desc') {
+        filteredEvents.sort((a, b) => b.name.localeCompare(a.name));
+      }
+
+      // Update results count
+      resultsCount.textContent = `${filteredEvents.length} result${filteredEvents.length !== 1 ? 's' : ''}`;
+
+      // Clear container
+      eventsContainer.innerHTML = '';
+
+      if (filteredEvents.length === 0) {
+        eventsContainer.innerHTML = '<p>No events found matching your criteria.</p>';
+        return;
+      }
+
+      // Render event cards
+      filteredEvents.forEach(event => {
+        const card = document.createElement('div');
+        card.className = 'event-card';
+        card.dataset.eventName = event.name;
+        card.innerHTML = `
+          <h3>${event.name}</h3>
+          <p><strong>${event.category}</strong> (${event.type})</p>
+          <p class="event-level">High School</p>
+          <p>${event.description}</p>
+        `;
+        
+        // Removed individual click event listener
+        
+        eventsContainer.appendChild(card);
+      });
+
+      // Add event delegation click listener on container
+      // Removed duplicated event delegation listener here
+      console.log(`Rendered ${filteredEvents.length} event cards with click listeners.`);
+    }
+
+    // Event listeners
+    searchInput.addEventListener('input', renderEvents);
+    searchButton.addEventListener('click', renderEvents);
+    categoryFiltersContainer.addEventListener('change', renderEvents);
+    typeFiltersContainer.addEventListener('change', renderEvents);
+    careerClusterFiltersContainer.addEventListener('change', renderEvents);
+    sortSelect.addEventListener('change', renderEvents);
+
+    // Global click listener for debugging
+    document.addEventListener('click', (e) => {
+      console.log('Global click detected on:', e.target);
+    });
+
+    // Global error listener for debugging
+    window.addEventListener('error', (event) => {
+      console.error('Global error caught:', event.message, 'at', event.filename + ':' + event.lineno + ':' + event.colno);
+    });
+
+    // Initial render
+    renderEvents();
+
+    console.log("eventsContainer element:", eventsContainer);
+    // Add event delegation click listener on container (moved here after initial render)
+    eventsContainer.addEventListener('click', (e) => {
+      let target = e.target;
+      while (target && target !== eventsContainer) {
+        console.log("Checking target element classes:", target.classList.toString());
+        if (target.classList.contains('event-card')) {
+          const eventName = target.dataset.eventName;
+          const event = eventsData.find(ev => ev.name === eventName);
+          if (event) {
+            console.log("Event card clicked (delegated):", event.name);
+            openModal(event);
+          }
+          break;
+        }
+        target = target.parentElement;
+      }
+      // Check if target is eventsContainer itself and has event-card class
+      if (target === eventsContainer && target.classList.contains('event-card')) {
+        const eventName = target.dataset.eventName;
+        const event = eventsData.find(ev => ev.name === eventName);
+        if (event) {
+          console.log("Event card clicked (delegated):", event.name);
+          openModal(event);
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script type="text/javascript">
+    ;(function(){var e=window,r=document,t="script",n="config",o="queue",i="load",a="on",c="runtime",f="data",s="endUser",u="addEventListener",l="pageView",d="setPageViewName",p="setCustomAttribute",m="setErrorHandler",v="finished",g="addRelease",h="addPageAction",y="addToTrace",b="noticeError",w="setCurrentRouteName",N="init",x={distributed_tracing:{enabled:!0}},O=e.NewRelicWeb||(e.NewRelicWeb={}),k=O.i||(O.i={});O.a=[];O.b=0;O.c=function(t,n){e.NewRelicWeb&&e.NewRelicWeb.a&&(e.NewRelicWeb.a[t]=n)};O.d=function(t){e.NewRelicWeb&&e.NewRelicWeb.a&&e.NewRelicWeb.a.push(t)};var P=function(t){return function(){e.NewRelicWeb&&e.NewRelicWeb.a&&e.NewRelicWeb.a.push([t].concat(Array.prototype.slice.call(arguments)))}};O[l]=P(l);O[d]=P(d);O[p]=P(p);O[m]=P(m);O[v]=P(v);O[g]=P(g);O[h]=P(h);O[y]=P(y);O[b]=P(b);O[w]=P(w);if(!O.i){O.i={};var _=r.createElement(t);_.src="https://js-agent.newrelic.com/nr-spa-1216.min.js";_.async=!0;var C=r.getElementsByTagName(t)[0];C.parentNode.insertBefore(_,C);O.i=N;O.i(x)}})(window);
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Westfield FBLA - Timeline</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="index.css">
+  <link rel="icon" type="image/png" href="FBLALOGO.png">
+  <style>
+    /* Interactive Timeline Styles */
+    .timeline-container {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    /* Hero Section Enhancements */
+    .events-section h2 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: #d4a017; /* Solid gold color for better contrast */
+      background: none;
+      -webkit-background-clip: unset;
+      -webkit-text-fill-color: unset;
+      animation: none;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .filter-btn {
+      font-size: 1.6rem;
+      color: #003366; /* Dark blue text for contrast */
+      font-style: italic;
+      font-weight: 600;
+      text-shadow: none;
+      padding: 0.5rem 1rem;
+      background: #ffcc00; /* Gold background for better visibility */
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-right: 0.5rem;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: #003366; /* Dark blue background on hover/active */
+      color: #ffcc00; /* Gold text on hover/active */
+    }
+
+    @keyframes gradientShift {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    /* Override footer content width for full width footer */
+    .footer-content {
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+
+    .timeline {
+      position: relative;
+      margin: 2rem 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(to bottom, #0B3D91, #ffcc00);
+      border-radius: 2px;
+    }
+
+    .timeline-event {
+      position: relative;
+      margin: 3rem 0;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.6s ease;
+    }
+
+    .timeline-event.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .timeline-event:nth-child(odd) .timeline-content {
+      left: 55%;
+    }
+
+    .timeline-event:nth-child(even) .timeline-content {
+      left: 5%;
+    }
+
+    .timeline-description {
+      position: absolute;
+      top: 0.5rem;
+      width: 40%;
+      padding: 1.5rem;
+      background: linear-gradient(145deg, #f8f9fa, #ffffff);
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 64, 128, 0.1);
+      border: 2px solid #e9ecef;
+    }
+
+    .timeline-event:nth-child(odd) .timeline-description {
+      left: 5%;
+      text-align: right;
+    }
+
+    .timeline-event:nth-child(even) .timeline-description {
+      left: 55%;
+      text-align: left;
+    }
+
+    .description-title {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #0B3D91;
+      margin-bottom: 0.8rem;
+    }
+
+    .description-text {
+      color: #666;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .description-highlight {
+      color: #ff6b35;
+      font-weight: 600;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 20px;
+      background: #ffcc00;
+      border: 4px solid #0B3D91;
+      border-radius: 50%;
+      z-index: 2;
+      transition: all 0.3s ease;
+    }
+
+    .timeline-dot:hover {
+      transform: translateX(-50%) scale(1.2);
+      background: #0B3D91;
+      border-color: #ffcc00;
+    }
+
+    .timeline-content {
+      position: relative;
+      width: 40%;
+      padding: 1.5rem;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 64, 128, 0.15);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .timeline-content:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 64, 128, 0.25);
+    }
+
+    .timeline-date {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #0B3D91;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-title {
+      font-size: 1.2rem;
+      color: #0B3D91;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-type {
+      color: #ff6b35;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .timeline-details {
+      color: #666;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .timeline-time, .timeline-location {
+      color: #666;
+      margin: 0.3rem 0;
+      font-size: 0.85rem;
+    }
+
+    .timeline-emoji {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    /* Animation for timeline */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .timeline::before {
+        left: 20px;
+      }
+
+      .timeline-event:nth-child(odd) .timeline-content,
+      .timeline-event:nth-child(even) .timeline-content {
+        left: 60px;
+        width: calc(100% - 80px);
+      }
+
+      .timeline-dot {
+        left: 20px;
+      }
+
+      .timeline-description {
+        display: none;
+      }
+    }
+
+    /* Filter buttons */
+    .timeline-filters {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 1rem;
+      background: #0B3D91;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: #ffcc00;
+      color: #0B3D91;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal-content {
+      background-color: #fff;
+      margin: 5% auto;
+      padding: 2rem;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 600px;
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      animation: slideIn 0.3s ease;
+    }
+
+    .close {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .close:hover,
+    .close:focus {
+      color: #004080;
+      text-decoration: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Timeline Modal Content */
+    .timeline-modal-content h2 {
+      color: #0B3D91;
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .timeline-modal-content .description-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #0B3D91;
+      margin-bottom: 0.8rem;
+    }
+
+    .timeline-modal-content .description-text {
+      color: #666;
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+  </style>
+  <script src="navbar-toggle.js" defer></script>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo-link">
+        <img src="FBLALOGO.png" alt="FBLA Logo" class="logo" />
+      </a>
+      <button class="hamburger" aria-label="Toggle navigation">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="timeline.html" class="active">Event Timeline</a></li>
+        <li><a href="officers.html">Officers</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Interactive Timeline Section -->
+  <section class="events-section">
+    <div class="container">
+      <h2>FBLA Interactive Timeline 2025-2026</h2>
+      
+      <div class="timeline-filters">
+        <button class="filter-btn active" data-filter="all">All Events</button>
+        <button class="filter-btn" data-filter="meeting">Meetings</button>
+        <button class="filter-btn" data-filter="special">Special Events</button>
+        <button class="filter-btn" data-filter="party">Parties</button>
+      </div>
+
+      <div class="timeline-container">
+        <div class="timeline">
+          <!-- September 17 -->
+          <div class="timeline-event" data-type="special">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-emoji">🤝</div>
+              <div class="timeline-date">📅 September 17, 2025</div>
+              <h3 class="timeline-title">Interest Meeting</h3>
+              <p class="timeline-type">Special Event</p>
+              <p class="timeline-details">In person meeting to welcome new members</p>
+              <p class="timeline-time">⏰ 3:00 PM - 4:30 PM</p>
+              <p class="timeline-location">📍 Room D205</p>
+            </div>
+            <div class="timeline-description">
+              <div class="description-title">Welcome Event</div>
+              <p class="description-text">Opportunity for new students to learn about FBLA's mission and get involved in business leadership activities.</p>
+            </div>
+          </div>
+
+          <!-- September 22 -->
+          <div class="timeline-event" data-type="meeting">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-emoji">💻</div>
+              <div class="timeline-date">📅 September 22, 2025</div>
+              <h3 class="timeline-title">Online Virtual Interest Meeting</h3>
+              <p class="timeline-type">Virtual Meeting</p>
+              <p class="timeline-details">Tentative online meeting for remote participants</p>
+              <p class="timeline-time">⏰ 3:00 PM - 4:30 PM</p>
+              <p class="timeline-location">📍 Online</p>
+            </div>
+            <div class="timeline-description">
+              <div class="description-title">Virtual Access</div>
+              <p class="description-text">Online meeting for remote participants to learn about FBLA opportunities.</p>
+            </div>
+          </div>
+
+          <!-- October 15 -->
+          <div class="timeline-event" data-type="special">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-emoji">🎓</div>
+              <div class="timeline-date">📅 October 15, 2025</div>
+              <h3 class="timeline-title">Induction Ceremony</h3>
+              <p class="timeline-type">Special Ceremony</p>
+              <p class="timeline-details">Formal induction of new FBLA members</p>
+              <p class="timeline-time">⏰ 3:00 PM - 4:30 PM</p>
+              <p class="timeline-location">📍 Lecture Hall/Cafeteria</p>
+            </div>
+            <div class="timeline-description">
+              <div class="description-title">Official Welcome</div>
+              <p class="description-text">Formal ceremony where new members take the FBLA pledge and officially join our chapter.</p>
+            </div>
+          </div>
+
+          <!-- November 12 -->
+          <div class="timeline-event" data-type="meeting">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-emoji">📊</div>
+              <div class="timeline-date">📅 November 12, 2025</div>
+              <h3 class="timeline-title">Monthly Chapter Meeting</h3>
+              <p class="timeline-type">Regular Meeting</p>
+              <p class="timeline-details">Monthly chapter meeting and updates</p>
+              <p class="timeline-time">⏰ 3:00 PM - 4:30 PM</p>
+              <p class="timeline-location">📍 Room D205</p>
+            </div>
+            <div class="timeline-description">
+              <div class="description-title">Progress Review</div>
+              <p class="description-text">Monthly meeting to discuss chapter progress, upcoming competitions, and member achievements.</p>
+            </div>
+          </div>
+
+          <!-- December 10 -->
+          <div class="timeline-event" data-type="special">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-emoji">🎄</div>
+              <div class="timeline-date">📅 December 10, 2025</div>
+              <h3 class="timeline-title">Holiday Meeting</h3>
+              <p class="timeline-type">Holiday Gathering</p>
+              <p class="timeline-details">Special holiday celebration and activities</p>
+              <p class="timeline-time">⏰ 3:00 PM - 4:30 PM</p>
+              <p class="timeline-location">📍 Lecture Hall/Cafeteria</p>
+            </div>
+            <div class="timeline-description">
+              <div class="description-title">Festive Celebration</div>
+              <p class="description-text">Special holiday celebration with activities to wrap up the fall semester.</p>
+            </div>
+          </div>
+
+          <!-- January 14 -->
+          <div class="timeline-event" data-type="meeting">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-emoji">📈</div>
+              <div class="timeline-date">📅 January 14, 2026</div>
+              <h3 class="timeline-title">Monthly Chapter Meeting</h3>
+              <p class="timeline-type">Regular Meeting</p>
+              <p class="timeline-details">Monthly chapter meeting and planning</p>
+              <p class="timeline-time">⏰ 3:00 PM - 4:30 PM</p>
+              <p class="timeline-location">📍 Room D205</p>
+            </div>
+            <div class="timeline-description">
+              <div class="description-title">New Year Planning</div>
+              <p class="description-text">Monthly chapter meeting and planning.</p>
+            </div>
+          </div>
+
+          <!-- February 11 -->
+          <div class="timeline-event" data-type="meeting">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-emoji">💼</div>
+              <div class="timeline-date">📅 February 11, 2026</div>
+              <h3 class="timeline-title">Monthly Chapter Meeting</h3>
+              <p class="timeline-type">Regular Meeting</p>
+              <p class="timeline-details">Monthly chapter meeting and discussions</p>
+              <p class="timeline-time">⏰ 3:00 PM - 4:30 PM</p>
+              <p class="timeline-location">📍 Room D205</p>
+            </div>
+            <div class="timeline-description">
+              <div class="description-title">Career Development</div>
+              <p class="description-text">Monthly chapter meeting and discussions.</p>
+            </div>
+          </div>
+
+          <!-- March 11 -->
+          <div class="timeline-event" data-type="meeting">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-emoji">📋</div>
+              <div class="timeline-date">📅 March 11, 2026</div>
+              <h3 class="timeline-title">Monthly Chapter Meeting</h3>
+              <p class="timeline-type">Regular Meeting</p>
+              <p class="timeline-details">Monthly chapter meeting and updates</p>
+              <p class="timeline-time">⏰ 3:00 PM - 4:30 PM</p>
+              <p class="timeline-location">📍 Room D205</p>
+            </div>
+            <div class="timeline-description">
+              <div class="description-title">Spring Updates</div>
+              <p class="description-text">Review progress on spring semester goals and prepare for upcoming competitions and events.</p>
+            </div>
+          </div>
+
+          <!-- April 8 -->
+          <div class="timeline-event" data-type="meeting">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-emoji">🎯</div>
+              <div class="timeline-date">📅 April 8, 2026</div>
+              <h3 class="timeline-title">Monthly Chapter Meeting</h3>
+              <p class="timeline-type">Regular Meeting</p>
+              <p class="timeline-details">Monthly chapter meeting and goal setting</p>
+              <p class="timeline-time">⏰ 3:00 PM - 4:30 PM</p>
+              <p class="timeline-location">📍 Room D205</p>
+            </div>
+            <div class="timeline-description">
+              <div class="description-title">Final Quarter Planning</div>
+              <p class="description-text">Focus on wrapping up the academic year with final goal setting and achievement tracking.</p>
+            </div>
+          </div>
+
+          <!-- May 20 -->
+          <div class="timeline-event" data-type="party">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-emoji">🎉</div>
+              <div class="timeline-date">📅 May 20, 2026</div>
+              <h3 class="timeline-title">End of Year Party</h3>
+              <p class="timeline-type">Celebration Party</p>
+              <p class="timeline-details">Year-end celebration and awards ceremony</p>
+              <p class="timeline-time">⏰ 3:00 PM - 4:30 PM</p>
+              <p class="timeline-location">📍 Lecture Hall/Cafeteria</p>
+            </div>
+            <div class="timeline-description">
+              <div class="description-title">Celebration & Recognition</div>
+              <p class="description-text">Year-end celebration to recognize member achievements and present awards.</p>
+            </div>
+          </div>
+        </div>
+
+    </div>
+<!-- Footer -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>Westfield FBLA</h3>
+      <p>Preparing future business leaders through education, competition, and community service.</p>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="timeline.html">Event Timeline</a></li>
+        <li><a href="officers.html">Officers</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h3>Connect With Us</h3>
+      <div class="social-links">
+        <a href="contact.html" aria-label="Instagram">📷</a>
+        <a href="contact.html" aria-label="Twitter">🐦</a>
+        <a href="contact.html" aria-label="Facebook">📘</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Westfield FBLA. All rights reserved.</p>
+  </div>
+</footer>
+
+  <script>
+    // Interactive timeline functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      // Animation for timeline events
+      const timelineEvents = document.querySelectorAll('.timeline-event');
+      
+      function checkVisibility() {
+        timelineEvents.forEach(event => {
+          const rect = event.getBoundingClientRect();
+          if (rect.top < window.innerHeight - 100) {
+            event.classList.add('visible');
+          }
+        });
+      }
+
+      // Initial check and scroll listener
+      checkVisibility();
+      window.addEventListener('scroll', checkVisibility);
+
+      // Filter functionality
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      
+      filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          // Remove active class from all buttons
+          filterButtons.forEach(btn => btn.classList.remove('active'));
+          
+          // Add active class to clicked button
+          this.classList.add('active');
+          
+          const filter = this.getAttribute('data-filter');
+          
+          // Filter events
+          timelineEvents.forEach(event => {
+            if (filter === 'all') {
+              event.style.display = 'block';
+            } else {
+              if (event.getAttribute('data-type') === filter) {
+                event.style.display = 'block';
+              } else {
+                event.style.display = 'none';
+              }
+            }
+          });
+        });
+      });
+
+      // Add click effects to timeline events
+      timelineEvents.forEach(event => {
+        event.addEventListener('click', function() {
+          this.style.transform = 'scale(0.98)';
+          setTimeout(() => {
+            this.style.transform = '';
+          }, 150);
+        });
+      });
+
+      // Modal functionality for mobile
+      const modal = document.getElementById('timelineModal');
+      const modalContent = document.getElementById('modalTimelineContent');
+      const closeModal = document.querySelector('.close');
+
+      function openTimelineModal(descriptionHTML) {
+        modalContent.innerHTML = descriptionHTML;
+        modal.style.display = "block";
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeTimelineModal() {
+        modal.style.display = "none";
+        document.body.style.overflow = "auto";
+      }
+
+      closeModal.addEventListener('click', closeTimelineModal);
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          closeTimelineModal();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === "Escape" && modal.style.display === "block") {
+          closeTimelineModal();
+        }
+      });
+
+      // Mobile detection and modal setup
+      if (window.innerWidth <= 768) {
+        // Hide descriptions on mobile
+        document.querySelectorAll('.timeline-description').forEach(desc => desc.style.display = 'none');
+
+        // Add click handlers to timeline content for mobile
+        document.querySelectorAll('.timeline-content').forEach(content => {
+          content.addEventListener('click', function() {
+            const event = this.parentElement; // .timeline-event
+            const desc = event.querySelector('.timeline-description');
+            if (desc) {
+              openTimelineModal(desc.innerHTML);
+            }
+          });
+        });
+      }
+    });
+  </script>
+
+  <!-- Timeline Detail Modal -->
+  <div id="timelineModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div id="modalTimelineContent">
+        <!-- Timeline details will be populated here -->
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

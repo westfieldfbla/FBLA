@@ -1,0 +1,573 @@
+/* about.css - Unique styling for about.html */
+
+/* Hero Section for About Page */
+.about-hero {
+  background: linear-gradient(135deg, #0B3D91 0%, #004080 100%);
+  height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  color: #ffcc00;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="%23ffcc0022"/><circle cx="80" cy="40" r="1.5" fill="%23ffcc0022"/><circle cx="40" cy="80" r="1" fill="%23ffcc0022"/><circle cx="60" cy="20" r="1.2" fill="%23ffcc0022"/></svg>');
+  background-size: 200px 200px;
+}
+
+.about-hero h1 {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  font-weight: 800;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(90deg, #ffcc00, #fff8cc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 5s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.about-hero p {
+  font-size: 1.6rem;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  line-height: 1.6;
+  position: relative;
+  z-index: 2;
+  color: #fff8cc; /* Softer light yellow */
+  font-style: italic;
+  font-weight: 600;
+  text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.6);
+}
+
+/* Quick Navigation Enhancement */
+.quick-nav {
+  background: #f8f9fa;
+  padding: 1.5rem 0;
+  border-bottom: 3px solid #ffcc00;
+}
+
+.quick-nav a {
+  background: #004080;
+  color: white;
+  padding: 0.8rem 1.5rem;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  margin: 0.5rem;
+  border: 2px solid #004080;
+}
+
+.quick-nav a:hover {
+  background: #ffcc00;
+  color: #004080;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 64, 128, 0.3);
+}
+
+/* Section Enhancements */
+.section {
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: #0B3D91;
+  text-align: center;
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+.section h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 4px;
+  background: #ffcc00;
+  border-radius: 2px;
+}
+
+/* Goals Grid Enhancement */
+.goals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.goal-card {
+  background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+  border: none;
+  border-radius: 15px;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(0, 64, 128, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.goal-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #ffcc00, #004080);
+}
+
+.goal-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(0, 64, 128, 0.2);
+}
+
+.goal-card h3 {
+  color: #0B3D91;
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.goal-card p {
+  color: #666;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+/* Content Box Enhancements */
+.pledge-content,
+.ethics-content,
+.creed-content,
+.history-content {
+  background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+  padding: 2.5rem;
+  border-radius: 15px;
+  border: none;
+  margin-top: 1rem;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 8px 25px rgba(0, 64, 128, 0.1);
+  border-left: 5px solid #ffcc00;
+}
+
+.ethics-content p,
+.creed-content p {
+  margin-bottom: 1.5rem;
+  padding-left: 1.5rem;
+  border-left: 4px solid #004080;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #333;
+}
+
+/* History Section Button */
+.history-content .btn {
+  background: linear-gradient(135deg, #004080, #0066cc);
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  display: inline-block;
+  margin-top: 1.5rem;
+}
+
+.history-content .btn:hover {
+  background: linear-gradient(135deg, #0066cc, #0080ff);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 64, 128, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .about-hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .about-hero p {
+    font-size: 1.1rem;
+  }
+
+  .quick-nav {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .quick-nav a {
+    width: 100%;
+    text-align: center;
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .goals-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 2rem 1rem;
+  }
+
+  .goal-card {
+    padding: 1.5rem;
+  }
+
+  .goal-card h3 {
+    font-size: 1.2rem;
+  }
+
+  .pledge-content,
+  .ethics-content,
+  .creed-content,
+  .history-content {
+    padding: 1.5rem;
+  }
+
+  .white-box-container .section {
+    padding: 2rem 1rem;
+  }
+
+  .white-box-container .mission-highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .white-box-container .highlight {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .about-hero h1 {
+    font-size: 2rem;
+  }
+
+  .about-hero p {
+    font-size: 1rem;
+  }
+
+  .section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .goals-grid {
+    gap: 1.5rem;
+  }
+
+  .goal-card {
+    padding: 1.25rem;
+  }
+
+  .goal-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .goal-card p {
+    font-size: 0.95rem;
+  }
+
+  .pledge-content,
+  .ethics-content,
+  .creed-content,
+  .history-content {
+    padding: 1.25rem;
+  }
+
+  .ethics-content p,
+  .creed-content p {
+    font-size: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .white-box-container .section h2 {
+    font-size: 1.8rem;
+  }
+
+  .white-box-container .mission-statement {
+    font-size: 1.1rem;
+  }
+
+  .white-box-container .mission-highlights {
+    gap: 1.5rem;
+  }
+
+  .white-box-container .highlight h4 {
+    font-size: 1.1rem;
+  }
+
+  .white-box-container .highlight p {
+    font-size: 0.95rem;
+  }
+
+  .white-box-container .pledge-content,
+  .white-box-container .creed-content {
+    padding: 1.5rem;
+  }
+
+  .white-box-container .pledge-content p,
+  .white-box-container .creed-content p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-hero {
+    padding: 1rem;
+    height: 60vh;
+  }
+
+  .about-hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .about-hero p {
+    font-size: 0.9rem;
+    margin: 1rem auto 1.5rem;
+  }
+
+  .quick-nav {
+    padding: 1rem 0;
+  }
+
+  .quick-nav a {
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .section {
+    padding: 1.5rem 0.75rem;
+  }
+
+  .section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .goals-grid {
+    gap: 1rem;
+  }
+
+  .goal-card {
+    padding: 1rem;
+  }
+
+  .goal-card h3 {
+    font-size: 1rem;
+  }
+
+  .goal-card p {
+    font-size: 0.9rem;
+  }
+
+  .pledge-content,
+  .ethics-content,
+  .creed-content,
+  .history-content {
+    padding: 1rem;
+  }
+
+  .ethics-content p,
+  .creed-content p {
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
+
+  .history-content .btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .white-box-container {
+    margin: 1rem auto;
+  }
+
+  .white-box-container .section {
+    padding: 1.5rem 0.75rem;
+  }
+
+  .white-box-container .section h2 {
+    font-size: 1.5rem;
+  }
+
+  .white-box-container .mission-statement {
+    font-size: 1rem;
+  }
+
+  .white-box-container .mission-highlights {
+    gap: 1rem;
+  }
+
+  .white-box-container .highlight {
+    padding: 0.75rem;
+  }
+
+  .white-box-container .highlight h4 {
+    font-size: 1rem;
+  }
+
+  .white-box-container .highlight p {
+    font-size: 0.9rem;
+  }
+
+  .white-box-container .pledge-content,
+  .white-box-container .creed-content {
+    padding: 1.25rem;
+  }
+
+  .white-box-container .pledge-content p,
+  .white-box-container .creed-content p {
+    font-size: 0.95rem;
+  }
+}
+
+/* White Box Container */
+.white-box-container {
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 64, 128, 0.15);
+  margin: 2rem auto;
+  max-width: 1200px;
+  overflow: hidden;
+  border: 2px solid #f0f8ff;
+}
+
+.white-box-container .section {
+  padding: 3rem 2rem;
+  margin: 0;
+  animation: none;
+}
+
+.white-box-container .section:not(:last-child) {
+  border-bottom: 2px solid #f0f8ff;
+}
+
+.white-box-container .section h2 {
+  color: #0B3D91;
+  margin-bottom: 1.5rem;
+}
+
+.white-box-container .mission-content {
+  text-align: center;
+}
+
+.white-box-container .mission-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.white-box-container .mission-statement {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: #333;
+  margin-bottom: 2rem;
+  font-weight: 500;
+}
+
+.white-box-container .mission-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.white-box-container .highlight {
+  background: linear-gradient(145deg, #f8f9fa, #ffffff);
+  padding: 1.5rem;
+  border-radius: 10px;
+  text-align: center;
+  border: 1px solid #e9ecef;
+}
+
+.white-box-container .highlight-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.white-box-container .highlight h4 {
+  color: #004080;
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.white-box-container .highlight p {
+  color: #666;
+  line-height: 1.6;
+}
+
+.white-box-container .pledge-content,
+.white-box-container .creed-content {
+  background: linear-gradient(145deg, #f8f9fa, #ffffff);
+  padding: 2rem;
+  border-radius: 10px;
+  border-left: 4px solid #ffcc00;
+}
+
+.white-box-container .pledge-content p,
+.white-box-container .creed-content p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.white-box-container .creed-content p {
+  padding-left: 1.5rem;
+  border-left: 3px solid #004080;
+}
+
+/* Animation Effects */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.goal-card {
+  animation: fadeInUp 0.8s ease-out;
+}
